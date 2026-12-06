@@ -292,7 +292,26 @@ const ANIMALS=[
   {w:'blue',zh:'藍色',e:'🟦',g:'longu'},
   {w:'but',zh:'但是',e:'但是',g:'longu'},
   {w:'table',zh:'桌子',e:'桌子',g:'room'},
-  {w:'balloons',zh:'氣球',e:'🎈',g:'room'}
+  {w:'balloons',zh:'氣球',e:'🎈',g:'room'},
+  {w:'coins',zh:'硬幣',e:'🪙',g:'stuff'},
+  {w:'brush',zh:'刷子',e:'🪥',g:'stuff'},
+  {w:'watch',zh:'手錶',e:'⌚',g:'stuff'},
+  {w:'comic book',zh:'漫畫書',e:'📖',g:'stuff'},
+  {w:'comb',zh:'梳子',e:'🪮',g:'stuff'},
+  {w:'tissue',zh:'面紙',e:'🧻',g:'stuff'},
+  {w:'key',zh:'鑰匙',e:'🔑',g:'stuff'},
+  {w:'umbrella',zh:'雨傘',e:'☂️',g:'stuff'},
+  {w:'camera',zh:'相機',e:'📷',g:'stuff'},
+  {w:'wallet',zh:'錢包',e:'👛',g:'stuff'},
+  {w:'basketball',zh:'籃球',e:'🏀',g:'stuff'},
+  {w:'piano',zh:'鋼琴',e:'🎹',g:'stuff'},
+  {w:'dangerous',zh:'危險的',e:'⚠️',g:'city'},
+  {w:'patient',zh:'病人',e:'🤒',g:'city'},
+  {w:'store',zh:'商店',e:'🏪',g:'city'},
+  {w:'shop',zh:'商店',e:'🛍️',g:'city'},
+  {w:'nurse',zh:'護士',e:'👩‍⚕️',g:'city'},
+  {w:'taxi driver',zh:'計程車司機',e:'🚕',g:'city'},
+  {w:'police officer',zh:'警察',e:'👮',g:'city'}
 ];
 const BY={}; ANIMALS.forEach(a=>BY[a.w]=a);
 const GROUPS=[
@@ -306,9 +325,11 @@ const GROUPS=[
   {id:'toy',name:'玩具交通組',hint:'含足球 football、goal'},
   {id:'sky',name:'戶外組',hint:'太陽、月亮、樹'},
   {id:'longu',name:'長母音 u 組',hint:'u_e、ue、ew，配短音 but 對照'},
-  {id:'room',name:'客廳組',hint:'搭配家裡組的 sofa'}
+  {id:'room',name:'客廳組',hint:'搭配家裡組的 sofa'},
+  {id:'stuff',name:'隨身物品組',hint:'書包、口袋裡的東西'},
+  {id:'city',name:'城市職業組',hint:'護士、警察、司機；含兩字片語'}
 ];
-const NEW_GROUPS=['food','body','home','toy','sky','longu','room'];
+const NEW_GROUPS=['food','body','home','toy','sky','longu','room','stuff','city'];
 /* phonics chunks: one-syllable words split onset + rime (word family), longer words split by syllable */
 const CHUNKS={
   crocodile:['croc','o','dile'], lizard:['liz','ard'], snake:['sn','ake'], spider:['spi','der'],
@@ -328,7 +349,11 @@ const CHUNKS={
   kite:['k','ite'], robot:['ro','bot'], football:['foot','ball'], goal:['g','oal'], sun:['s','un'],
   moon:['m','oon'], star:['st','ar'], tree:['tr','ee'], flower:['flow','er'],
   tube:['t','ube'], cube:['c','ube'], mule:['m','ule'], huge:['h','uge'], new:['n','ew'], few:['f','ew'],
-  glue:['gl','ue'], blue:['bl','ue'], but:['b','ut'], table:['ta','ble'], balloons:['bal','loons']
+  glue:['gl','ue'], blue:['bl','ue'], but:['b','ut'], table:['ta','ble'], balloons:['bal','loons'],
+  coins:['c','oins'], brush:['br','ush'], watch:['w','atch'], comb:['c','omb'], tissue:['tis','sue'],
+  key:['k','ey'], umbrella:['um','brel','la'], camera:['cam','er','a'], wallet:['wal','let'],
+  basketball:['bas','ket','ball'], piano:['pi','an','o'], dangerous:['dan','ger','ous'], patient:['pa','tient'],
+  store:['st','ore'], shop:['sh','op'], nurse:['n','urse']
 };
 /* one tile per sound (grapheme), only for words that follow regular phonics (no silent-e words) */
 const PHON={
@@ -341,18 +366,19 @@ const PHON={
   clock:['c','l','o','ck'], bag:['b','a','g'], hat:['h','a','t'], sock:['s','o','ck'], shirt:['sh','ir','t'],
   bus:['b','u','s'], robot:['r','o','b','o','t'], train:['t','r','ai','n'], boat:['b','oa','t'], goal:['g','oa','l'],
   sun:['s','u','n'], moon:['m','oo','n'], star:['s','t','ar'], tree:['t','r','ee'],
-  new:['n','ew'], few:['f','ew'], glue:['g','l','ue'], blue:['b','l','ue'], but:['b','u','t']
+  new:['n','ew'], few:['f','ew'], glue:['g','l','ue'], blue:['b','l','ue'], but:['b','u','t'],
+  brush:['b','r','u','sh'], shop:['sh','o','p'], coins:['c','oi','n','s']
 };
 /* same sound, different spelling: used as traps on the top level */
 const SOUND_ALT={ee:['ea'],ea:['ee'],c:['k'],k:['c','ck'],ck:['k'],ir:['er','ur'],er:['ir','ur'],oa:['ow'],ow:['oa'],
-  ai:['ay'],oo:['u'],ew:['ue'],ue:['ew'],ey:['y','ee'],gg:['g'],pp:['p'],rr:['r'],x:['ks'],z:['s'],f:['ph'],ar:['or']};
+  ai:['ay'],oo:['u'],ew:['ue'],ue:['ew'],ey:['y','ee'],oi:['oy'],sh:['ch'],gg:['g'],pp:['p'],rr:['r'],x:['ks'],z:['s'],f:['ph'],ar:['or']};
 const LEVEL_NAME={0:'找開頭',1:'兩塊',2:'兩塊・相近',3:'三塊',4:'只聽不看',5:'一音一塊',6:'一音一塊・只聽',7:'全拼',8:'全拼・只聽'};
 const LEVEL_SLOW={0:1.3,1:1.3,2:1.3,3:1.5,4:1.5,5:1.3,6:1.5,7:1.6,8:1.8};
 const MAX_LEVEL=8;
 const ALL_LEVELS=[0,1,2,3,4,5,6,7,8];
 const noPic=lv=>lv===4||lv===6||lv===8;
 /* pairs that sound or look alike: kept apart while only 3 animals show */
-const CONF={bear:['bee','polar bear'],'polar bear':['bear'],bee:['bear'],cat:['cow'],cow:['cat','goat'],goat:['cow'],
+const CONF={ball:['basketball'],basketball:['ball'],store:['shop'],shop:['store'],book:['comic book'],'comic book':['book'],bear:['bee','polar bear'],'polar bear':['bear'],bee:['bear'],cat:['cow'],cow:['cat','goat'],goat:['cow'],
   frog:['fish'],fish:['frog'],dog:['duck'],duck:['dog'],mouse:['monkey'],monkey:['mouse'],horse:['hippo'],hippo:['horse']};
 /* letters that make the same first sound: never offered together */
 const SAME_SOUND={c:['k','s'],k:['c'],s:['c','z'],z:['s'],g:['j'],j:['g']};
@@ -370,6 +396,8 @@ DB.settings=Object.assign({groups:['zoo','monster'].concat(NEW_GROUPS),speed:120
 if(!DB.wordsVer||DB.wordsVer<3){DB.settings.groups=[...new Set(DB.settings.groups.concat(NEW_GROUPS))];DB.wordsVer=3;}
 /* v4: long-u and living-room groups */
 if(DB.wordsVer<4){DB.settings.groups=[...new Set(DB.settings.groups.concat(['longu','room']))];DB.wordsVer=4;}
+/* v5: everyday things and city/jobs groups (2026-12-06) */
+if(DB.wordsVer<5){DB.settings.groups=[...new Set(DB.settings.groups.concat(['stuff','city']))];DB.wordsVer=5;}
 DB.stats=DB.stats||{};
 DB.spell=DB.spell||{};
 DB.spellMiss=DB.spellMiss||{};
@@ -410,6 +438,14 @@ function speak(text,cb,rate){
   }catch(e){}
 }
 function art(w){return /^[aeiou]/i.test(w)?'an':'a';}
+/* words that are not countable nouns: no "a/the" in the hint line */
+const NOT_NOUN=new Set(['huge','new','few','blue','but','dangerous']);
+const PLURAL=new Set(['grapes','balloons','coins']);
+function wrongLine(tapped,target){
+  if(NOT_NOUN.has(tapped)||NOT_NOUN.has(target)) return 'Oops! Listen: '+target+'!';
+  const a=PLURAL.has(tapped)?'Those are '+tapped:"That's "+art(tapped)+' '+tapped;
+  return a+'. Find the '+target+'!';
+}
 
 /* ---------- helpers ---------- */
 const $=id=>document.getElementById(id);
@@ -767,7 +803,7 @@ function wrongListen(item){
   wobble(item.el);
   bubble(item.word,item.col,w.row);
   g.speaking=true;
-  speak("That's "+art(item.word)+' '+item.word+'. Find the '+w.target+'!',()=>{g.speaking=false;});
+  speak(wrongLine(item.word,w.target),()=>{g.speaking=false;});
 }
 function wrongSpell(item){
   const w=g.wave;
