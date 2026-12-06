@@ -273,6 +273,7 @@ const GROUPS = {
   room:{name:"客廳", list:"sofa 沙發|table 桌子|balloons 氣球"},
   stuff:{name:"隨身物品", list:"coins 硬幣|brush 刷子|watch 手錶|comic 漫畫|book 書|comb 梳子|tissue 面紙|key 鑰匙|umbrella 雨傘|camera 相機|wallet 錢包|basketball 籃球|piano 鋼琴"},
   city:{name:"城市與職業", list:"dangerous 危險的|patient 病人|store 商店|shop 商店|nurse 護士|taxi 計程車|driver 司機|police 警察|officer 警官"},
+  syl:{name:"音節練習", list:"means 意思是|some 一些|thing 東西|something 某樣東西|both 兩個都|type 類型、打字|describe 描述|location 位置|dialogue 對話|sentence 句子|express 表達|usually 通常|object 物體|before 在…之前"},
   game:{name:"遊戲・怪獸・足球", list:"jump 跳|run 跑|shop 商店|play 玩|menu 選單|fire 火|tail 尾巴|king 國王|goal 球門|kick 踢|pass 傳球|ball 球|monster 怪獸|big 大的|win 贏"}
 };
 function parseList(s){
@@ -287,7 +288,7 @@ function parseList(s){
 const KEY="blockRush.v1.";
 function load(k,d){try{const v=localStorage.getItem(KEY+k);return v==null?d:JSON.parse(v);}catch(e){return d;}}
 function save(k,v){try{localStorage.setItem(KEY+k,JSON.stringify(v));}catch(e){}}
-const DEFAULTS={groups:{animals:true,body:true,clothes:true,colors:true,family:true,game:true,share1:true,share2:true,hwg5:true,longu:true,room:true,stuff:true,city:true},custom:"",useCustom:false,secPerLetter:6,roundSize:10,kb:"abc"};
+const DEFAULTS={groups:{animals:true,body:true,clothes:true,colors:true,family:true,game:true,share1:true,share2:true,hwg5:true,longu:true,room:true,stuff:true,city:true,syl:true},custom:"",useCustom:false,secPerLetter:6,roundSize:10,kb:"abc"};
 let settings=Object.assign({},DEFAULTS,load("settings",{}));
 settings.groups=Object.assign({},DEFAULTS.groups,settings.groups||{});
 if([4,6,8].indexOf(settings.secPerLetter)<0) settings.secPerLetter=6;
