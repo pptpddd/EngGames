@@ -460,7 +460,7 @@ function speak(text,cb,rate){
 }
 function art(w){return /^[aeiou]/i.test(w)?'an':'a';}
 /* words that are not countable nouns: no "a/the" in the hint line */
-const NOT_NOUN=new Set(['huge','new','few','blue','but','dangerous']);
+const NOT_NOUN=new Set(['huge','new','few','blue','but','dangerous','means','some','something','both','type','describe','express','usually','before']);
 const PLURAL=new Set(['grapes','balloons','coins']);
 function wrongLine(tapped,target){
   if(NOT_NOUN.has(tapped)||NOT_NOUN.has(target)) return 'Oops! Listen: '+target+'!';
