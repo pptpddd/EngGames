@@ -1,5 +1,6 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>動物救援隊</title>
+<meta name="claude:search" content="A falling-tiles listening game. Animals and everyday objects drop from the sky; the player hears a word and taps the matching picture, or builds the word from syllable chunks and letters. Bright cartoon tiles on a sky-blue board, a rescue twist on a falling-blocks puzzle.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 /* Layout: one-screen game. Header bar, optional word bar, a 5x9 sky "drop zone" with a dashed warning line, animals or letters as rounded tiles. Single bright daytime look on purpose. */
@@ -325,7 +326,34 @@ const ANIMALS=[
   {w:'express',zh:'表達',e:'表達',g:'syl'},
   {w:'usually',zh:'通常',e:'通常',g:'syl'},
   {w:'object',zh:'物體',e:'物體',g:'syl'},
-  {w:'before',zh:'在…之前',e:'之前',g:'syl'}
+  {w:'before',zh:'在…之前',e:'之前',g:'syl'},
+  {w:'steak',zh:'牛排',e:'🥩',g:'meal'},
+  {w:'spinach',zh:'菠菜',e:'🥬',g:'meal'},
+  {w:'knife',zh:'刀子',e:'🔪',g:'meal'},
+  {w:'spoon',zh:'湯匙',e:'🥄',g:'meal'},
+  {w:'fork',zh:'叉子',e:'🍴',g:'meal'},
+  {w:'plate',zh:'盤子',e:'🍽️',g:'meal'},
+  {w:'bowl',zh:'碗',e:'🥣',g:'meal'},
+  {w:'cup',zh:'杯子',e:'🥤',g:'meal'},
+  {w:'mug',zh:'馬克杯',e:'☕',g:'meal'},
+  {w:'glass',zh:'玻璃杯',e:'🥃',g:'meal'},
+  {w:'thermos',zh:'保溫瓶',e:'保溫瓶',g:'kitchen'},
+  {w:'television',zh:'電視',e:'📺',g:'kitchen'},
+  {w:'Christmas tree',zh:'聖誕樹',e:'🎄',g:'kitchen'},
+  {w:'induction cooker',zh:'電磁爐',e:'電磁爐',g:'kitchen'},
+  {w:'frying pan lid',zh:'平底鍋蓋',e:'鍋蓋',g:'kitchen'},
+  {w:'principal',zh:'校長',e:'校長',g:'outing'},
+  {w:'class',zh:'班級、上課',e:'上課',g:'outing'},
+  {w:'bell',zh:'鈴',e:'🔔',g:'outing'},
+  {w:'hospital',zh:'醫院',e:'🏥',g:'outing'},
+  {w:'church',zh:'教堂',e:'⛪',g:'outing'},
+  {w:'road',zh:'馬路',e:'🛣️',g:'outing'},
+  {w:'suit',zh:'西裝',e:'🤵',g:'outing'},
+  {w:'wear',zh:'穿、戴',e:'穿戴',g:'outing'},
+  {w:'month',zh:'月份',e:'🗓️',g:'outing'},
+  {w:'koala',zh:'無尾熊',e:'🐨',g:'outing'},
+  {w:'dinosaur',zh:'恐龍',e:'🦕',g:'outing'},
+  {w:'catch',zh:'接住',e:'接住',g:'outing'}
 ];
 const BY={}; ANIMALS.forEach(a=>BY[a.w]=a);
 const GROUPS=[
@@ -342,9 +370,12 @@ const GROUPS=[
   {id:'room',name:'客廳組',hint:'搭配家裡組的 sofa'},
   {id:'stuff',name:'隨身物品組',hint:'書包、口袋裡的東西'},
   {id:'city',name:'城市職業組',hint:'護士、警察、司機；含兩字片語'},
-  {id:'syl',name:'音節練習組',hint:'課本裡的長字，照音節拆開拼'}
+  {id:'syl',name:'音節練習組',hint:'課本裡的長字，照音節拆開拼'},
+  {id:'meal',name:'餐桌組',hint:'刀叉碗盤；麵包、果汁在食物組'},
+  {id:'kitchen',name:'廚房客廳組',hint:'電視、聖誕樹、電磁爐；含片語'},
+  {id:'outing',name:'學校外出組',hint:'校長、醫院、教堂、恐龍'}
 ];
-const NEW_GROUPS=['food','body','home','toy','sky','longu','room','stuff','city','syl'];
+const NEW_GROUPS=['food','body','home','toy','sky','longu','room','stuff','city','syl','meal','kitchen','outing'];
 /* phonics chunks: one-syllable words split onset + rime (word family), longer words split by syllable */
 const CHUNKS={
   crocodile:['croc','o','dile'], lizard:['liz','ard'], snake:['sn','ake'], spider:['spi','der'],
@@ -371,7 +402,12 @@ const CHUNKS={
   store:['st','ore'], shop:['sh','op'], nurse:['n','urse'],
   means:['m','eans'], some:['s','ome'], thing:['th','ing'], something:['some','thing'], both:['b','oth'],
   type:['t','ype'], describe:['de','scribe'], location:['lo','ca','tion'], dialogue:['di','a','logue'],
-  sentence:['sen','tence'], express:['ex','press'], usually:['u','su','al','ly'], object:['ob','ject'], before:['be','fore']
+  sentence:['sen','tence'], express:['ex','press'], usually:['u','su','al','ly'], object:['ob','ject'], before:['be','fore'],
+  steak:['st','eak'], spinach:['spin','ach'], knife:['kn','ife'], spoon:['sp','oon'], fork:['f','ork'],
+  plate:['pl','ate'], bowl:['b','owl'], cup:['c','up'], mug:['m','ug'], glass:['gl','ass'], thermos:['ther','mos'],
+  television:['tel','e','vi','sion'], principal:['prin','ci','pal'], class:['cl','ass'], bell:['b','ell'],
+  hospital:['hos','pi','tal'], church:['ch','urch'], road:['r','oad'], suit:['s','uit'], wear:['w','ear'],
+  month:['m','onth'], koala:['ko','a','la'], dinosaur:['di','no','saur'], catch:['c','atch']
 };
 /* one tile per sound (grapheme), only for words that follow regular phonics (no silent-e words) */
 const PHON={
@@ -386,19 +422,24 @@ const PHON={
   sun:['s','u','n'], moon:['m','oo','n'], star:['s','t','ar'], tree:['t','r','ee'],
   new:['n','ew'], few:['f','ew'], glue:['g','l','ue'], blue:['b','l','ue'], but:['b','u','t'],
   brush:['b','r','u','sh'], shop:['sh','o','p'], coins:['c','oi','n','s'],
-  thing:['th','i','ng'], means:['m','ea','n','s'], object:['o','b','j','e','c','t']
+  thing:['th','i','ng'], means:['m','ea','n','s'], object:['o','b','j','e','c','t'],
+  cup:['c','u','p'], mug:['m','u','g'], bell:['b','e','ll'], glass:['g','l','a','ss'], class:['c','l','a','ss'],
+  spoon:['s','p','oo','n'], fork:['f','or','k'], road:['r','oa','d'], church:['ch','ur','ch'], catch:['c','a','tch'], bowl:['b','ow','l']
 };
 /* same sound, different spelling: used as traps on the top level */
 const SOUND_ALT={ee:['ea'],ea:['ee'],c:['k'],k:['c','ck'],ck:['k'],ir:['er','ur'],er:['ir','ur'],oa:['ow'],ow:['oa'],
-  ai:['ay'],oo:['u'],ew:['ue'],ue:['ew'],ey:['y','ee'],oi:['oy'],sh:['ch'],gg:['g'],pp:['p'],rr:['r'],x:['ks'],z:['s'],f:['ph'],ar:['or']};
+  ai:['ay'],oo:['u'],ew:['ue'],ue:['ew'],ey:['y','ee'],oi:['oy'],sh:['ch'],gg:['g'],pp:['p'],rr:['r'],x:['ks'],z:['s'],f:['ph'],ar:['or'],ll:['l'],ss:['s'],tch:['ch'],ur:['ir','er']};
 const LEVEL_NAME={0:'找開頭',1:'兩塊',2:'兩塊・相近',3:'三塊',4:'只聽不看',5:'一音一塊',6:'一音一塊・只聽',7:'全拼',8:'全拼・只聽'};
 const LEVEL_SLOW={0:1.3,1:1.3,2:1.3,3:1.5,4:1.5,5:1.3,6:1.5,7:1.6,8:1.8};
 const MAX_LEVEL=8;
 const ALL_LEVELS=[0,1,2,3,4,5,6,7,8];
 const noPic=lv=>lv===4||lv===6||lv===8;
 /* pairs that sound or look alike: kept apart while only 3 animals show */
-const CONF={some:['something'],thing:['something'],something:['some','thing'],ball:['basketball'],basketball:['ball'],store:['shop'],shop:['store'],book:['comic book'],'comic book':['book'],bear:['bee','polar bear'],'polar bear':['bear'],bee:['bear'],cat:['cow'],cow:['cat','goat'],goat:['cow'],
+const CONF={some:['something'],thing:['something'],something:['some','thing'],ball:['basketball','bowl'],bowl:['ball'],glass:['class'],class:['glass'],spoon:['moon'],moon:['spoon'],wear:['bear'],steak:['snake'],snake:['steak'],basketball:['ball'],store:['shop'],shop:['store'],book:['comic book'],'comic book':['book'],bear:['bee','polar bear','wear'],'polar bear':['bear'],bee:['bear'],cat:['cow'],cow:['cat','goat'],goat:['cow'],
   frog:['fish'],fish:['frog'],dog:['duck'],duck:['dog'],mouse:['monkey'],monkey:['mouse'],horse:['hippo'],hippo:['horse']};
+/* pictures that overlap (fork-and-knife, bowl-with-spoon): never shown together, whatever the tile count */
+const CLASH={knife:['fork','plate'],fork:['knife','plate'],plate:['knife','fork'],spoon:['bowl'],bowl:['spoon'],
+  cup:['mug','glass','juice'],mug:['cup'],glass:['cup','milk'],juice:['cup'],milk:['glass'],tree:['Christmas tree'],'Christmas tree':['tree']};
 /* letters that make the same first sound: never offered together */
 const SAME_SOUND={c:['k','s'],k:['c'],s:['c','z'],z:['s'],g:['j'],j:['g']};
 const FIRSTS=[...new Set(Object.values(CHUNKS).map(c=>c[0]))];
@@ -419,6 +460,8 @@ if(DB.wordsVer<4){DB.settings.groups=[...new Set(DB.settings.groups.concat(['lon
 if(DB.wordsVer<5){DB.settings.groups=[...new Set(DB.settings.groups.concat(['stuff','city']))];DB.wordsVer=5;}
 /* v6: syllable-practice group (2026-12-06) */
 if(DB.wordsVer<6){DB.settings.groups=[...new Set(DB.settings.groups.concat(['syl']))];DB.wordsVer=6;}
+/* v7: table, kitchen and school/outing groups (2026-12-11) */
+if(DB.wordsVer<7){DB.settings.groups=[...new Set(DB.settings.groups.concat(['meal','kitchen','outing']))];DB.wordsVer=7;}
 DB.stats=DB.stats||{};
 DB.spell=DB.spell||{};
 DB.spellMiss=DB.spellMiss||{};
@@ -460,7 +503,7 @@ function speak(text,cb,rate){
 }
 function art(w){return /^[aeiou]/i.test(w)?'an':'a';}
 /* words that are not countable nouns: no "a/the" in the hint line */
-const NOT_NOUN=new Set(['huge','new','few','blue','but','dangerous','means','some','something','both','type','describe','express','usually','before']);
+const NOT_NOUN=new Set(['huge','new','few','blue','but','dangerous','means','some','something','both','type','describe','express','usually','before','wear','catch','spinach']);
 const PLURAL=new Set(['grapes','balloons','coins']);
 function wrongLine(tapped,target){
   if(NOT_NOUN.has(tapped)||NOT_NOUN.has(target)) return 'Oops! Listen: '+target+'!';
@@ -577,7 +620,8 @@ function pickTarget(pool){
 function pickOthers(pool,target,k){
   /* never show two tiles with the same picture (mule and donkey share one) */
   const seenE=new Set([BY[target].e]);
-  let c=shuffle(pool.filter(w=>w!==target)).filter(w=>{if(seenE.has(BY[w].e)) return false; seenE.add(BY[w].e); return true;});
+  const clash=CLASH[target]||[];
+  let c=shuffle(pool.filter(w=>w!==target&&!clash.includes(w)&&!(CLASH[w]||[]).includes(target))).filter(w=>{if(seenE.has(BY[w].e)) return false; seenE.add(BY[w].e); return true;});
   if(g.n<=3){
     const f=c.filter(w=>!(CONF[target]||[]).includes(w)&&!(CONF[w]||[]).includes(target));
     if(f.length>=k) c=f;

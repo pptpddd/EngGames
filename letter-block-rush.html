@@ -1,5 +1,6 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>字母方塊衝鋒</title>
+<meta name="claude:search" content="A blocky spelling runner. A row of letter blocks marches toward the player while the word is spoken and a Chinese hint shows; tapping each letter breaks a block, then saying the word aloud clears the row for a star. Voxel-style scene like a block-building game.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 /* Layout: one-screen game. Canvas scene on top, chunky control panel (keyboard or voice) at bottom. Single bright look. */
@@ -274,6 +275,9 @@ const GROUPS = {
   stuff:{name:"隨身物品", list:"coins 硬幣|brush 刷子|watch 手錶|comic 漫畫|book 書|comb 梳子|tissue 面紙|key 鑰匙|umbrella 雨傘|camera 相機|wallet 錢包|basketball 籃球|piano 鋼琴"},
   city:{name:"城市與職業", list:"dangerous 危險的|patient 病人|store 商店|shop 商店|nurse 護士|taxi 計程車|driver 司機|police 警察|officer 警官"},
   syl:{name:"音節練習", list:"means 意思是|some 一些|thing 東西|something 某樣東西|both 兩個都|type 類型、打字|describe 描述|location 位置|dialogue 對話|sentence 句子|express 表達|usually 通常|object 物體|before 在…之前"},
+  meal:{name:"餐桌", list:"steak 牛排|spinach 菠菜|knife 刀子|bread 麵包|spoon 湯匙|fork 叉子|plate 盤子|bowl 碗|cup 杯子|mug 馬克杯|glass 玻璃杯|juice 果汁"},
+  kitchen:{name:"廚房與客廳", list:"thermos 保溫瓶|frying 煎、炸|pan 平底鍋|lid 蓋子|induction 電磁（爐）|cooker 爐子|television 電視|Christmas 聖誕節|tree 樹"},
+  outing:{name:"學校與外出", list:"principal 校長|class 班級、上課|bell 鈴|church 教堂|road 馬路|suit 西裝|wear 穿、戴|month 月份|dinosaur 恐龍|catch 接住"},
   game:{name:"遊戲・怪獸・足球", list:"jump 跳|run 跑|shop 商店|play 玩|menu 選單|fire 火|tail 尾巴|king 國王|goal 球門|kick 踢|pass 傳球|ball 球|monster 怪獸|big 大的|win 贏"}
 };
 function parseList(s){
@@ -288,7 +292,7 @@ function parseList(s){
 const KEY="blockRush.v1.";
 function load(k,d){try{const v=localStorage.getItem(KEY+k);return v==null?d:JSON.parse(v);}catch(e){return d;}}
 function save(k,v){try{localStorage.setItem(KEY+k,JSON.stringify(v));}catch(e){}}
-const DEFAULTS={groups:{animals:true,body:true,clothes:true,colors:true,family:true,game:true,share1:true,share2:true,hwg5:true,longu:true,room:true,stuff:true,city:true,syl:true},custom:"",useCustom:false,secPerLetter:6,roundSize:10,kb:"abc"};
+const DEFAULTS={groups:{animals:true,body:true,clothes:true,colors:true,family:true,game:true,share1:true,share2:true,hwg5:true,longu:true,room:true,stuff:true,city:true,syl:true,meal:true,kitchen:true,outing:true},custom:"",useCustom:false,secPerLetter:6,roundSize:10,kb:"abc"};
 let settings=Object.assign({},DEFAULTS,load("settings",{}));
 settings.groups=Object.assign({},DEFAULTS.groups,settings.groups||{});
 if([4,6,8].indexOf(settings.secPerLetter)<0) settings.secPerLetter=6;

@@ -1,5 +1,6 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>食物大戰</title>
+<meta name="claude:search" content="A cartoon food-fight arena game against blocky computer opponents, in top-down or first-person view. A voice calls out an item and the player grabs the matching supply box, then throws food and objects to win the round. Party-shooter style with a parent-editable item list.">
 <style>
 /* Layout: a market-stall arcade. Scoreboard on top, the tiled market floor in the middle, thumbs underneath (or on either side when the screen is wide). */
 :root{
@@ -575,7 +576,7 @@ function mkFighter(id, o){
 FF.newMatch = function(o){
   const m = { map: FF.makeMap(o.portrait), rnd: FF.rng(o.seed || 1), t: 0, time: 60, round: 0, need: o.need || 5,
     score: { p: 0, e: 0 }, ev: [], over: false, phase: 'idle', winner: null,
-    nw: Math.max(3, o.words | 0), wcount: [], lastCall: -1, call: null, callT: 0, callGap: 7,
+    nw: Math.max(3, o.words | 0), clash: o.clash || null, wcount: [], lastCall: -1, call: null, callT: 0, callGap: 7,
     shots: [], bombs: [], crates: [], zones: [], nid: 1, f: {},
     stat: { p: { shots: 0, hits: 0, dmg: 0, shot: 0, melee: 0, bomb: 0 }, e: { shots: 0, hits: 0, dmg: 0, shot: 0, melee: 0, bomb: 0 }, len: [] } };
   m.f.p = mkFighter('p', o.p);
@@ -607,8 +608,10 @@ FF.newCall = function(m, first){
   const pool = [];
   for (let i = 0; i < n; i++) if (i !== m.lastCall && m.wcount[i] === low) pool.push(i);
   const w = pool[Math.floor(rnd() * pool.length)];
-  const others = [];
-  for (let i = 0; i < n; i++) if (i !== w) others.push(i);
+  const bad = (m.clash && m.clash[w]) || [];
+  let others = [];
+  for (let i = 0; i < n; i++) if (i !== w && bad.indexOf(i) < 0) others.push(i);
+  if (others.length < 2){ others = []; for (let i = 0; i < n; i++) if (i !== w) others.push(i); }
   for (let i = others.length - 1; i > 0; i--){ const j = Math.floor(rnd() * (i + 1)), t = others[i]; others[i] = others[j]; others[j] = t; }
   const trio = [w, others[0], others[1]];
   for (let i = 2; i > 0; i--){ const j = Math.floor(rnd() * (i + 1)), t = trio[i]; trio[i] = trio[j]; trio[j] = t; }
@@ -2069,8 +2072,37 @@ const BUILTIN = [
   { id: 'cameras',  en: 'Cameras',  zh: '相機',     emoji: '📷', def: true },
   { id: 'wallets',  en: 'Wallets',  zh: '錢包',     emoji: '👛', def: true },
   { id: 'basketballs', en: 'Basketballs', zh: '籃球', emoji: '🏀', def: true },
-  { id: 'pianos',   en: 'Pianos',   zh: '鋼琴',     emoji: '🎹', def: true }
+  { id: 'pianos',   en: 'Pianos',   zh: '鋼琴',     emoji: '🎹', def: true },
+  /* table, kitchen and more (2026-12-11) */
+  { id: 'steaks',   en: 'Steaks',   zh: '牛排',     emoji: '🥩', def: true },
+  { id: 'spinach',  en: 'Spinach',  zh: '菠菜',     emoji: '🥬', def: true, mass: true },
+  { id: 'bread',    en: 'Bread',    zh: '麵包',     emoji: '🍞', def: true, mass: true },
+  { id: 'juice',    en: 'Juice',    zh: '果汁',     emoji: '🧃', def: true, mass: true },
+  { id: 'spoons',   en: 'Spoons',   zh: '湯匙',     emoji: '🥄', def: true },
+  { id: 'forks',    en: 'Forks',    zh: '叉子',     emoji: '🍴', def: true },
+  { id: 'plates',   en: 'Plates',   zh: '盤子',     emoji: '🍽️', def: true },
+  { id: 'bowls',    en: 'Bowls',    zh: '碗',       emoji: '🥣', def: true },
+  { id: 'cups',     en: 'Cups',     zh: '杯子',     emoji: '🥤', def: true },
+  { id: 'mugs',     en: 'Mugs',     zh: '馬克杯',   emoji: '☕', def: true },
+  { id: 'glasses',  en: 'Glasses',  zh: '玻璃杯',   emoji: '🥃', def: true },
+  { id: 'tvs',      en: 'Televisions', zh: '電視',  emoji: '📺', def: true },
+  { id: 'xmastrees', en: 'Christmas trees', zh: '聖誕樹', emoji: '🎄', def: true },
+  { id: 'bells',    en: 'Bells',    zh: '鈴',       emoji: '🔔', def: true },
+  { id: 'dinosaurs', en: 'Dinosaurs', zh: '恐龍',   emoji: '🦕', def: true }
 ];
+/* pictures that look alike (a fork-and-knife beside a plate with fork and knife, a cup beside soda):
+   never put in the same three boxes */
+const CLASH_PAIRS = [['forks', 'plates'], ['spoons', 'bowls'], ['steaks', 'beef'],
+  ['cups', 'mugs'], ['cups', 'glasses'], ['cups', 'soda'], ['cups', 'juice'], ['cups', 'lemonade'], ['cups', 'tea'], ['cups', 'coffee'],
+  ['mugs', 'coffee'], ['mugs', 'tea'], ['glasses', 'lemonade'], ['glasses', 'soda'], ['juice', 'lemonade'], ['juice', 'soda']];
+function clashOf(words){
+  const ids = words.map(w => w.id);
+  return ids.map(a => {
+    const out = [];
+    ids.forEach((b, j) => { if (CLASH_PAIRS.some(p => (p[0] === a && p[1] === b) || (p[1] === a && p[0] === b))) out.push(j); });
+    return out;
+  });
+}
 function firstGlyph(t){
   t = (t || '').trim();
   if (!t) return '';
@@ -2681,7 +2713,7 @@ function startMatch(){
   G.fp = S.view === 'fp'; G.dmg = null; G.ssp.length = 0; G.hitT = 0; IN.lid = null;
   layout();
   G.words = activeWords();
-  M = FF.newMatch({ portrait: stagePortrait(), seed: (Date.now() % 2147483647) || 1, words: G.words.length,
+  M = FF.newMatch({ portrait: stagePortrait(), seed: (Date.now() % 2147483647) || 1, words: G.words.length, clash: clashOf(G.words),
     p: { items: S.load, speed: FF.PLAYER_SPEED }, e: { items: FF.DEFAULT_LOAD, speed: opp.speed, r: opp.r, hp: opp.hp } });
   G.aiE = FF.aiNew(opp.ai, (Date.now() % 100000) + 3);
   const st = S.streak[opp.id] || 0;
@@ -2772,7 +2804,7 @@ function matchEnd(){
 function startAttract(){
   const opp = FF.OPP[S.opp];
   G.opp = opp; G.words = activeWords();
-  M = FF.newMatch({ portrait: stagePortrait(), seed: (Date.now() % 65535) + 1, words: G.words.length,
+  M = FF.newMatch({ portrait: stagePortrait(), seed: (Date.now() % 65535) + 1, words: G.words.length, clash: clashOf(G.words),
     p: { items: S.load, speed: FF.PLAYER_SPEED }, e: { items: FF.DEFAULT_LOAD, speed: opp.speed, r: opp.r, hp: opp.hp } });
   G.aiE = FF.aiNew(opp.ai, 11); G.aiP = FF.aiNew(FF.BOT.average, 5);
   resetFx(); newDecal(); G.floorKey = ''; fit();
