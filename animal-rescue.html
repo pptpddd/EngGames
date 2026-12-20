@@ -353,7 +353,27 @@ const ANIMALS=[
   {w:'month',zh:'月份',e:'🗓️',g:'outing'},
   {w:'koala',zh:'無尾熊',e:'🐨',g:'outing'},
   {w:'dinosaur',zh:'恐龍',e:'🦕',g:'outing'},
-  {w:'catch',zh:'接住',e:'接住',g:'outing'}
+  {w:'catch',zh:'接住',e:'接住',g:'outing'},
+  /* daily words 2026-12-16 to 12-18 (star, horse, boat, nose were already in other groups) */
+  {w:'bank',zh:'銀行',e:'🏦',g:'week'},
+  {w:'math',zh:'數學',e:'➗',g:'week'},
+  {w:'museum',zh:'博物館',e:'🏛️',g:'week'},
+  {w:'supermarket',zh:'超市',e:'🛒',g:'week'},
+  {w:'art',zh:'美術',e:'🎨',g:'week'},
+  {w:'sixty',zh:'六十',e:'60',g:'week'},
+  {w:'bookstore',zh:'書店',e:'書店',g:'week'},
+  {w:'cave',zh:'山洞',e:'山洞',g:'week'},
+  {w:'skirt',zh:'裙子',e:'裙子',g:'week'},
+  {w:'boots',zh:'靴子',e:'👢',g:'week'},
+  {w:'classmate',zh:'同學',e:'🧑‍🤝‍🧑',g:'week'},
+  {w:'cucumber',zh:'小黃瓜',e:'🥒',g:'week'},
+  {w:'snow',zh:'雪',e:'❄️',g:'week'},
+  {w:'turtle',zh:'烏龜',e:'🐢',g:'week'},
+  {w:'excuse',zh:'原諒（Excuse me）',e:'不好意思',g:'week'},
+  {w:'science',zh:'自然科學',e:'🔬',g:'week'},
+  {w:'coat',zh:'外套',e:'🧥',g:'week'},
+  {w:'throw',zh:'丟',e:'丟',g:'week'},
+  {w:'music',zh:'音樂',e:'🎵',g:'week'}
 ];
 const BY={}; ANIMALS.forEach(a=>BY[a.w]=a);
 const GROUPS=[
@@ -373,9 +393,10 @@ const GROUPS=[
   {id:'syl',name:'音節練習組',hint:'課本裡的長字，照音節拆開拼'},
   {id:'meal',name:'餐桌組',hint:'刀叉碗盤；麵包、果汁在食物組'},
   {id:'kitchen',name:'廚房客廳組',hint:'電視、聖誕樹、電磁爐；含片語'},
-  {id:'outing',name:'學校外出組',hint:'校長、醫院、教堂、恐龍'}
+  {id:'outing',name:'學校外出組',hint:'校長、醫院、教堂、恐龍'},
+  {id:'week',name:'本週單字組',hint:'12/16–12/18 每日單字（星期幾在字母方塊衝鋒）'}
 ];
-const NEW_GROUPS=['food','body','home','toy','sky','longu','room','stuff','city','syl','meal','kitchen','outing'];
+const NEW_GROUPS=['food','body','home','toy','sky','longu','room','stuff','city','syl','meal','kitchen','outing','week'];
 /* phonics chunks: one-syllable words split onset + rime (word family), longer words split by syllable */
 const CHUNKS={
   crocodile:['croc','o','dile'], lizard:['liz','ard'], snake:['sn','ake'], spider:['spi','der'],
@@ -407,7 +428,11 @@ const CHUNKS={
   plate:['pl','ate'], bowl:['b','owl'], cup:['c','up'], mug:['m','ug'], glass:['gl','ass'], thermos:['ther','mos'],
   television:['tel','e','vi','sion'], principal:['prin','ci','pal'], class:['cl','ass'], bell:['b','ell'],
   hospital:['hos','pi','tal'], church:['ch','urch'], road:['r','oad'], suit:['s','uit'], wear:['w','ear'],
-  month:['m','onth'], koala:['ko','a','la'], dinosaur:['di','no','saur'], catch:['c','atch']
+  month:['m','onth'], koala:['ko','a','la'], dinosaur:['di','no','saur'], catch:['c','atch'],
+  bank:['b','ank'], math:['m','ath'], museum:['mu','se','um'], supermarket:['su','per','mar','ket'], art:['ar','t'],
+  sixty:['six','ty'], bookstore:['book','store'], cave:['c','ave'], skirt:['sk','irt'], boots:['b','oots'],
+  classmate:['class','mate'], cucumber:['cu','cum','ber'], snow:['sn','ow'], turtle:['tur','tle'], excuse:['ex','cuse'],
+  science:['sci','ence'], coat:['c','oat'], throw:['thr','ow'], music:['mu','sic']
 };
 /* one tile per sound (grapheme), only for words that follow regular phonics (no silent-e words) */
 const PHON={
@@ -424,7 +449,9 @@ const PHON={
   brush:['b','r','u','sh'], shop:['sh','o','p'], coins:['c','oi','n','s'],
   thing:['th','i','ng'], means:['m','ea','n','s'], object:['o','b','j','e','c','t'],
   cup:['c','u','p'], mug:['m','u','g'], bell:['b','e','ll'], glass:['g','l','a','ss'], class:['c','l','a','ss'],
-  spoon:['s','p','oo','n'], fork:['f','or','k'], road:['r','oa','d'], church:['ch','ur','ch'], catch:['c','a','tch'], bowl:['b','ow','l']
+  spoon:['s','p','oo','n'], fork:['f','or','k'], road:['r','oa','d'], church:['ch','ur','ch'], catch:['c','a','tch'], bowl:['b','ow','l'],
+  bank:['b','a','n','k'], math:['m','a','th'], art:['ar','t'], skirt:['s','k','ir','t'], boots:['b','oo','t','s'],
+  snow:['s','n','ow'], coat:['c','oa','t'], throw:['th','r','ow']
 };
 /* same sound, different spelling: used as traps on the top level */
 const SOUND_ALT={ee:['ea'],ea:['ee'],c:['k'],k:['c','ck'],ck:['k'],ir:['er','ur'],er:['ir','ur'],oa:['ow'],ow:['oa'],
@@ -435,7 +462,7 @@ const MAX_LEVEL=8;
 const ALL_LEVELS=[0,1,2,3,4,5,6,7,8];
 const noPic=lv=>lv===4||lv===6||lv===8;
 /* pairs that sound or look alike: kept apart while only 3 animals show */
-const CONF={some:['something'],thing:['something'],something:['some','thing'],ball:['basketball','bowl'],bowl:['ball'],glass:['class'],class:['glass'],spoon:['moon'],moon:['spoon'],wear:['bear'],steak:['snake'],snake:['steak'],basketball:['ball'],store:['shop'],shop:['store'],book:['comic book'],'comic book':['book'],bear:['bee','polar bear','wear'],'polar bear':['bear'],bee:['bear'],cat:['cow'],cow:['cat','goat'],goat:['cow'],
+const CONF={some:['something'],thing:['something'],something:['some','thing'],ball:['basketball','bowl'],bowl:['ball'],glass:['class'],class:['glass'],spoon:['moon'],moon:['spoon'],wear:['bear'],steak:['snake'],snake:['steak'],basketball:['ball'],store:['shop'],shop:['store'],book:['comic book','bookstore'],bookstore:['book'],coat:['goat'],'comic book':['book'],bear:['bee','polar bear','wear'],'polar bear':['bear'],bee:['bear'],cat:['cow'],cow:['cat','goat'],goat:['cow','coat'],
   frog:['fish'],fish:['frog'],dog:['duck'],duck:['dog'],mouse:['monkey'],monkey:['mouse'],horse:['hippo'],hippo:['horse']};
 /* pictures that overlap (fork-and-knife, bowl-with-spoon): never shown together, whatever the tile count */
 const CLASH={knife:['fork','plate'],fork:['knife','plate'],plate:['knife','fork'],spoon:['bowl'],bowl:['spoon'],
@@ -462,6 +489,8 @@ if(DB.wordsVer<5){DB.settings.groups=[...new Set(DB.settings.groups.concat(['stu
 if(DB.wordsVer<6){DB.settings.groups=[...new Set(DB.settings.groups.concat(['syl']))];DB.wordsVer=6;}
 /* v7: table, kitchen and school/outing groups (2026-12-11) */
 if(DB.wordsVer<7){DB.settings.groups=[...new Set(DB.settings.groups.concat(['meal','kitchen','outing']))];DB.wordsVer=7;}
+/* v8: this week's daily words (2026-12-20) */
+if(DB.wordsVer<8){DB.settings.groups=[...new Set(DB.settings.groups.concat(['week']))];DB.wordsVer=8;}
 DB.stats=DB.stats||{};
 DB.spell=DB.spell||{};
 DB.spellMiss=DB.spellMiss||{};

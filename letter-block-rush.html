@@ -278,6 +278,7 @@ const GROUPS = {
   meal:{name:"餐桌", list:"steak 牛排|spinach 菠菜|knife 刀子|bread 麵包|spoon 湯匙|fork 叉子|plate 盤子|bowl 碗|cup 杯子|mug 馬克杯|glass 玻璃杯|juice 果汁"},
   kitchen:{name:"廚房與客廳", list:"thermos 保溫瓶|frying 煎、炸|pan 平底鍋|lid 蓋子|induction 電磁（爐）|cooker 爐子|television 電視|Christmas 聖誕節|tree 樹"},
   outing:{name:"學校與外出", list:"principal 校長|class 班級、上課|bell 鈴|church 教堂|road 馬路|suit 西裝|wear 穿、戴|month 月份|dinosaur 恐龍|catch 接住"},
+  week1218:{name:"本週單字 12/16–12/18", list:"bank 銀行|math 數學|star 星星|museum 博物館|supermarket 超市|art 美術|horse 馬|sixty 六十|bookstore 書店|Wednesday 星期三|cave 山洞|skirt 裙子|boots 靴子|classmate 同學|cucumber 小黃瓜|snow 雪|boat 船|turtle 烏龜|excuse 原諒|science 自然科學|coat 外套|nose 鼻子|throw 丟|Tuesday 星期二|music 音樂"},
   game:{name:"遊戲・怪獸・足球", list:"jump 跳|run 跑|shop 商店|play 玩|menu 選單|fire 火|tail 尾巴|king 國王|goal 球門|kick 踢|pass 傳球|ball 球|monster 怪獸|big 大的|win 贏"}
 };
 function parseList(s){
@@ -292,7 +293,7 @@ function parseList(s){
 const KEY="blockRush.v1.";
 function load(k,d){try{const v=localStorage.getItem(KEY+k);return v==null?d:JSON.parse(v);}catch(e){return d;}}
 function save(k,v){try{localStorage.setItem(KEY+k,JSON.stringify(v));}catch(e){}}
-const DEFAULTS={groups:{animals:true,body:true,clothes:true,colors:true,family:true,game:true,share1:true,share2:true,hwg5:true,longu:true,room:true,stuff:true,city:true,syl:true,meal:true,kitchen:true,outing:true},custom:"",useCustom:false,secPerLetter:6,roundSize:10,kb:"abc"};
+const DEFAULTS={groups:{animals:true,body:true,clothes:true,colors:true,family:true,game:true,share1:true,share2:true,hwg5:true,longu:true,room:true,stuff:true,city:true,syl:true,meal:true,kitchen:true,outing:true,week1218:true},custom:"",useCustom:false,secPerLetter:6,roundSize:10,kb:"abc"};
 let settings=Object.assign({},DEFAULTS,load("settings",{}));
 settings.groups=Object.assign({},DEFAULTS.groups,settings.groups||{});
 if([4,6,8].indexOf(settings.secPerLetter)<0) settings.secPerLetter=6;
