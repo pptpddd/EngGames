@@ -267,6 +267,8 @@ const ANIMALS=[
   {w:'shoe',zh:'鞋子',e:'👟',g:'home'},
   {w:'sock',zh:'襪子',e:'🧦',g:'home'},
   {w:'shirt',zh:'襯衫',e:'👕',g:'home'},
+  {w:'blouse',zh:'女用襯衫',e:'👚',g:'home'},
+  {w:'dress',zh:'洋裝',e:'👗',g:'home'},
   {w:'car',zh:'汽車',e:'🚗',g:'toy'},
   {w:'bus',zh:'公車',e:'🚌',g:'toy'},
   {w:'bike',zh:'腳踏車',e:'🚲',g:'toy'},
@@ -432,7 +434,8 @@ const CHUNKS={
   bank:['b','ank'], math:['m','ath'], museum:['mu','se','um'], supermarket:['su','per','mar','ket'], art:['ar','t'],
   sixty:['six','ty'], bookstore:['book','store'], cave:['c','ave'], skirt:['sk','irt'], boots:['b','oots'],
   classmate:['class','mate'], cucumber:['cu','cum','ber'], snow:['sn','ow'], turtle:['tur','tle'], excuse:['ex','cuse'],
-  science:['sci','ence'], coat:['c','oat'], throw:['thr','ow'], music:['mu','sic']
+  science:['sci','ence'], coat:['c','oat'], throw:['thr','ow'], music:['mu','sic'],
+  blouse:['bl','ouse'], dress:['dr','ess']
 };
 /* one tile per sound (grapheme), only for words that follow regular phonics (no silent-e words) */
 const PHON={
@@ -451,7 +454,7 @@ const PHON={
   cup:['c','u','p'], mug:['m','u','g'], bell:['b','e','ll'], glass:['g','l','a','ss'], class:['c','l','a','ss'],
   spoon:['s','p','oo','n'], fork:['f','or','k'], road:['r','oa','d'], church:['ch','ur','ch'], catch:['c','a','tch'], bowl:['b','ow','l'],
   bank:['b','a','n','k'], math:['m','a','th'], art:['ar','t'], skirt:['s','k','ir','t'], boots:['b','oo','t','s'],
-  snow:['s','n','ow'], coat:['c','oa','t'], throw:['th','r','ow']
+  snow:['s','n','ow'], coat:['c','oa','t'], throw:['th','r','ow'], dress:['d','r','e','ss']
 };
 /* same sound, different spelling: used as traps on the top level */
 const SOUND_ALT={ee:['ea'],ea:['ee'],c:['k'],k:['c','ck'],ck:['k'],ir:['er','ur'],er:['ir','ur'],oa:['ow'],ow:['oa'],
@@ -463,9 +466,9 @@ const ALL_LEVELS=[0,1,2,3,4,5,6,7,8];
 const noPic=lv=>lv===4||lv===6||lv===8;
 /* pairs that sound or look alike: kept apart while only 3 animals show */
 const CONF={some:['something'],thing:['something'],something:['some','thing'],ball:['basketball','bowl'],bowl:['ball'],glass:['class'],class:['glass'],spoon:['moon'],moon:['spoon'],wear:['bear'],steak:['snake'],snake:['steak'],basketball:['ball'],store:['shop'],shop:['store'],book:['comic book','bookstore'],bookstore:['book'],coat:['goat'],'comic book':['book'],bear:['bee','polar bear','wear'],'polar bear':['bear'],bee:['bear'],cat:['cow'],cow:['cat','goat'],goat:['cow','coat'],
-  frog:['fish'],fish:['frog'],dog:['duck'],duck:['dog'],mouse:['monkey'],monkey:['mouse'],horse:['hippo'],hippo:['horse']};
+  frog:['fish'],fish:['frog'],dog:['duck'],duck:['dog'],mouse:['monkey','blouse'],blouse:['mouse'],monkey:['mouse'],horse:['hippo'],hippo:['horse']};
 /* pictures that overlap (fork-and-knife, bowl-with-spoon): never shown together, whatever the tile count */
-const CLASH={knife:['fork','plate'],fork:['knife','plate'],plate:['knife','fork'],spoon:['bowl'],bowl:['spoon'],
+const CLASH={shirt:['blouse'],blouse:['shirt'],knife:['fork','plate'],fork:['knife','plate'],plate:['knife','fork'],spoon:['bowl'],bowl:['spoon'],
   cup:['mug','glass','juice'],mug:['cup'],glass:['cup','milk'],juice:['cup'],milk:['glass'],tree:['Christmas tree'],'Christmas tree':['tree']};
 /* letters that make the same first sound: never offered together */
 const SAME_SOUND={c:['k','s'],k:['c'],s:['c','z'],z:['s'],g:['j'],j:['g']};

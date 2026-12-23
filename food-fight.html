@@ -2104,11 +2104,16 @@ const BUILTIN = [
   { id: 'museums',  en: 'Museums',  zh: '博物館',   emoji: '🏛️', def: true },
   { id: 'supermarkets', en: 'Supermarkets', zh: '超市', emoji: '🛒', def: true },
   { id: 'bookstores', en: 'Bookstores', zh: '書店', emoji: '📚', def: true },
-  { id: 'caves',    en: 'Caves',    zh: '山洞',     def: true }
+  { id: 'caves',    en: 'Caves',    zh: '山洞',     def: true },
+  /* clothes (2026-12-23) */
+  { id: 'blouses',  en: 'Blouses',  zh: '女用襯衫', emoji: '👚', def: true },
+  { id: 'dresses',  en: 'Dresses',  zh: '洋裝',     emoji: '👗', def: true },
+  { id: 'shirts',   en: 'Shirts',   zh: '襯衫',     emoji: '👕', def: true },
+  { id: 'shoes',    en: 'Shoes',    zh: '鞋子',     emoji: '👟', def: true }
 ];
 /* pictures that look alike (a fork-and-knife beside a plate with fork and knife, a cup beside soda):
    never put in the same three boxes */
-const CLASH_PAIRS = [['forks', 'plates'], ['spoons', 'bowls'], ['steaks', 'beef'],
+const CLASH_PAIRS = [['shirts', 'blouses'], ['forks', 'plates'], ['spoons', 'bowls'], ['steaks', 'beef'],
   ['cups', 'mugs'], ['cups', 'glasses'], ['cups', 'soda'], ['cups', 'juice'], ['cups', 'lemonade'], ['cups', 'tea'], ['cups', 'coffee'],
   ['mugs', 'coffee'], ['mugs', 'tea'], ['glasses', 'lemonade'], ['glasses', 'soda'], ['juice', 'lemonade'], ['juice', 'soda']];
 function clashOf(words){
